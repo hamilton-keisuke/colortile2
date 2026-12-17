@@ -14,6 +14,9 @@ const URLS: Record<SoundName, string> = {
  */
 export class SoundPlayer {
   private readonly sources: Record<SoundName, HTMLAudioElement>;
+  /** 音量 0〜1 */
+  volume = 1;
+  muted = false;
 
   constructor() {
     this.sources = {
@@ -23,7 +26,9 @@ export class SoundPlayer {
   }
 
   play(name: SoundName): void {
+    if (this.muted || this.volume <= 0) return;
     const audio = this.sources[name].cloneNode() as HTMLAudioElement;
+    audio.volume = this.volume;
     // 自動再生制限などで失敗してもゲームは止めない
     audio.play().catch(() => {});
   }

@@ -13,7 +13,8 @@ body {
 
 main {
   width: min(96vw, 920px);
-  padding: 12px 0;
+  /* 下は右下の音量バーに盤面が隠れないよう余白を取る */
+  padding: 12px 0 72px;
 }
 
 body.versus main {
@@ -299,7 +300,7 @@ button {
 
 /* ---------- タイトル画面 ---------- */
 .title-screen {
-  min-height: calc(100vh - 24px);
+  min-height: calc(100vh - 84px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -372,4 +373,63 @@ select:disabled {
 
 .play-button:hover {
   background: #4caf50;
+}
+
+/* ---------- 音量調節（画面右下） ---------- */
+.volume-control {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20; /* カウントダウンより手前 */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  background: rgba(53, 58, 67, 0.92);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.volume-button {
+  display: flex;
+  padding: 4px;
+  background: transparent;
+  color: #eee;
+  border-radius: 50%;
+}
+
+.volume-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.volume-slider {
+  --fill: 70%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 110px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #4a90d9 var(--fill), #555 var(--fill));
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.volume-slider.muted::-webkit-slider-thumb {
+  background: #999;
 }

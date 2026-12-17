@@ -8,6 +8,7 @@ import { TILE_COLORS } from './core/types';
 import { COLOR_HEX } from './ui/BoardView';
 import { PlayerPanel } from './ui/PlayerPanel';
 import { SoundPlayer } from './ui/SoundPlayer';
+import { VolumeControl } from './ui/VolumeControl';
 
 type Mode = 'solo' | 'versus';
 
@@ -39,6 +40,8 @@ let aiController: AIController | null = null;
 let countdownTimer: number | null = null;
 const countdownEl = $('countdown');
 const sound = new SoundPlayer();
+// 画面右下の音量調節バー
+new VolumeControl(document.body, sound);
 
 /** 自分のクリック結果に応じた効果音（持ち時間が減るミスだけ failure） */
 function playClickSound(outcome: ClickOutcome): void {
